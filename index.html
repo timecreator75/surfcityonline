@@ -2174,12 +2174,12 @@ function showStart(rename){$('#start').classList.add('on');if($('#npw'))$('#npw'
 $('#startf').addEventListener('submit',e=>{e.preventDefault();if(window.__login){$('#pinl').value=$('#npw').value;$('#loadgo').click();return}let n=$('#nm').value.trim().replace(/\s+/g,' ').slice(0,20);
  if(!n&&S.name)n=S.name;if(!n){toast('Type a name first');return}if(isBad(n)){toast('Pick a friendlier name');return}
  if(S.cloud&&S.name)n=S.name;
- else if(SB){const pw=($('#npw')&&$('#npw').value)||'';if(pw.length<6){toast('Pick a password (6 or more letters or numbers) so your name stays yours');$('#npw')&&$('#npw').focus();return}
+ else if(SB&&!window.__skipClaim){const pw=($('#npw')&&$('#npw').value)||'';if(pw.length<6){toast('Pick a password (6 or more letters or numbers) so your name stays yours');$('#npw')&&$('#npw').focus();return}
   if(window.__claiming)return;window.__claiming=1;$('#play').textContent='CHECKING...';
   rpc('acct_create',{n,p:pw,d:Object.assign({},S,{name:n})}).then(r=>{window.__claiming=0;$('#play').textContent='PLAY';
    if(r==='taken'){toast('"'+n+'" is already taken. If it\'s yours, tap "Log in" below. Otherwise pick another name.');return}
-   if(r&&r.length>=20){S.cloud={n,tok:r,pid:MYID};S.name=n;save();toast('The name '+n+' is now yours.');$('#startf').requestSubmit()}else toast('Could not make your login. Try again.')})
-  .catch(()=>{window.__claiming=0;$('#play').textContent='PLAY';toast('Could not reach the server. Try again soon.')});return}
+   if(r&&r.length>=20){S.cloud={n,tok:r,pid:MYID};S.name=n;save();toast('The name '+n+' is now yours.');$('#startf').requestSubmit()}else{window.__skipClaim=1;setTimeout(()=>$('#play').click(),60)}})
+  .catch(()=>{window.__claiming=0;window.__skipClaim=1;$('#play').textContent='PLAY';setTimeout(()=>$('#play').click(),60)});return}
  startMusic();
  const first=!S.done1&&!S.started;S.started=1;S.name=n;
  if(first&&INCOMING&&!S.invitedBy){S.invitedBy=INCOMING;S.joinedAt=now();S.money+=INVITE_BONUS;setTimeout(()=>{toast('A friend invited you · +'+fmt(INVITE_BONUS));coinBurst()},900)}
