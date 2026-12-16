@@ -175,7 +175,7 @@ button.up{font:inherit;color:inherit}button.up:disabled{cursor:default}
 #start input{width:100%;font:600 20px Oswald;letter-spacing:.04em;padding:14px;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;margin:12px 0;text-align:center;user-select:text}
 #start input:focus{outline:none;border-color:var(--sun)}
 #start .btn{width:100%;font-size:20px}
-#loadf.on{display:flex!important}
+#loadf.on,#fpf.on{display:flex!important}
 #start small.n{display:block;margin-top:12px;color:var(--mut);font-size:13px}
 .game{margin:8px 0;border-radius:16px;background:var(--card);overflow:hidden}
 .ghead{display:flex;justify-content:space-between;font:600 15px Oswald;letter-spacing:.05em;padding:10px 14px;background:var(--card2)}
@@ -234,10 +234,12 @@ button.up{font:inherit;color:inherit}button.up:disabled{cursor:default}
 <div id="sheet"><div id="card"><div class="grab"></div><button id="cx" aria-label="Close">×</button><div id="body"></div></div></div>
 <div id="start"><div class="box2">
   <h1 class="logo">SURF CITY<span>ONLINE</span></h1>
-  <p>Work shifts. Buy shops. Own the beach.</p>
-  <form id="startf"><input id="nm" maxlength="16" placeholder="TYPE YOUR NAME" autocomplete="off" aria-label="Your name"><button class="btn sun" id="play">PLAY</button></form>
-  <small class="n" id="startnote">No sign-up. Your progress saves on this device.</small>
-  <button type="button" id="loadbtn" style="margin-top:10px;background:none;border:0;color:#9fd3ff;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer">Played before? Log in to your town</button>
+  <p>A free beach town game. Play with friends.</p>
+  <form id="startf" style="flex-direction:column;align-items:stretch;gap:10px"><input id="nm" maxlength="20" placeholder="YOUR NAME" autocomplete="off" aria-label="Your name"><input id="npw" type="password" maxlength="40" autocomplete="new-password" placeholder="MAKE A PASSWORD" style="width:100%;box-sizing:border-box;text-align:center;font:600 14px Inter,sans-serif;border-radius:12px;border:2px solid #ffffff55;background:#0006;color:#fff;padding:10px"><button class="btn sun" id="play">PLAY</button></form>
+  <small class="n" id="startnote">Your password keeps your name and town yours. ⚠️ On another phone or app, type this exact name and password, or your town won’t load.</small>
+  <button type="button" id="loadbtn" style="margin-top:10px;background:none;border:0;color:#9fd3ff;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer">Played before? Log in</button>
+  <button type="button" id="forgot" style="display:none;margin-top:6px;background:none;border:0;color:#ffc23d;font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer">Forgot password? Email me a login link</button>
+  <div id="fpf" style="display:none;margin-top:8px;gap:8px;justify-content:center"><input id="fem" type="email" placeholder="YOUR EMAIL" autocomplete="email" style="width:180px;text-align:center;font:600 14px Inter,sans-serif;border-radius:12px;border:2px solid #ffffff55;background:#0006;color:#fff;padding:10px"><button type="button" class="btn sun" id="fgo">SEND</button></div>
   <div id="loadf" style="display:none;margin-top:10px;gap:8px;justify-content:center"><input id="pinl" type="password" maxlength="40" placeholder="PASSWORD" autocomplete="current-password" style="width:150px;text-align:center;font:600 16px Inter,sans-serif;border-radius:12px;border:2px solid #ffffff55;background:#0006;color:#fff;padding:10px"><button type="button" class="btn sun" id="loadgo">LOG IN</button></div>
 </div></div>
 <script>
@@ -270,7 +272,7 @@ const SHOPS=[
  {id:'chips',name:'Fish and chips',price:18000,earn:1150,stock:5,tk:'CHIPS',x:33,y:25,w:3,d:3,H:30,style:'shop',col:'#ffffff',roof:'#e53935',aw:['#1e4fa8','#ffffff'],prop:'fish'},
  {id:'ink',name:'Tattoo parlour',price:25000,earn:1550,stock:4,tk:'INK',x:43,y:25,w:2,d:2,H:36,style:'shop',col:'#4a4258',roof:'#1b1724',aw:['#b23a48','#1b1724'],prop:'neon',floors:2},
  {id:'hotel',name:'Beachfront hotel',price:60000,earn:3600,stock:2,tk:'HOTEL',x:48,y:25,w:3,d:3,H:122,style:'hotel',col:'#fbe7c6',roof:'#d9822b'},
- {id:'park',name:'Waterpark',price:150000,earn:8500,stock:1,tk:'SPLASH',x:42,y:14,w:8,d:6,H:64,style:'waterpark'},
+ {id:'park',name:'Waterpark',price:150000,earn:8500,stock:1,tk:'SPLASH',x:59,y:14,w:8,d:6,H:64,style:'waterpark'},
 ];
 SHOPS.forEach((s,i)=>Object.assign(s,{i,kind:'shop',act:'shop',label:true}));
 const SERV=[
@@ -299,7 +301,7 @@ const DECOB=[
  {id:'s1',x:12,y:32,w:2,d:2,H:14,style:'shack',act:'homes',name:'Beach shack'},
  {id:'s2',x:14,y:32,w:2,d:2,H:14,style:'shack',act:'homes',name:'Beach shack'},
  {id:'s3',x:16,y:32,w:2,d:2,H:14,style:'shack',act:'homes',name:'Beach shack'},
- {id:'cp1',x:51,y:14,w:4,d:8,H:2,style:'parking',name:'Waterpark car park'},
+ {id:'cp1',x:67,y:14,w:4,d:8,H:2,style:'parking',name:'Waterpark car park'},
  {id:'cp2',x:57,y:25,w:6,d:3,H:2,style:'parking',name:'Beach car park'},
  {id:'oval',x:74,y:14,w:6,d:8,H:2,style:'oval',name:'Sports oval'},
  {id:'fount',x:27,y:8,w:2,d:2,H:6,style:'fountain'},
@@ -312,11 +314,11 @@ const PLOTS=[];
 {let nid=0;const add=(xs,ys,lo,hi,hood)=>{for(const y of ys)for(const x of xs){const k=nid++;PLOTS.push({id:'lot'+(k+1),x,y,price:lo+((k*7)%((hi-lo)/500+1))*500,hood})}};
  add([26,29,32,35],[15,19],9000,14000,'Palm Grove');
  nid+=8;
- add([58,61],[15,19],6000,8000,'East End');
+ add([42,45],[15,19],8000,12000,'Seaview');
  add([0,3],[15,19],6000,8000,'West End');
  add([0,3],[4,8],20000,26000,'Northside');
  add([58,61],[4,8],20000,26000,'Uptown');
- nid=40;add([64,67],[4,8],20000,26000,'Uptown');add([64,67],[15,19],7000,9000,'East End');add([74,77],[4,8],10000,14000,'Eastside')}
+ nid=40;add([64,67],[4,8],20000,26000,'Uptown');add([48,51],[15,19],8000,12000,'Seaview');add([74,77],[4,8],10000,14000,'Eastside')}
 const PLOTS_OLD=PLOTS.map((p,i)=>Object.assign(p,{w:3,d:3,H:24,n:i+1,name:'Lot '+(i+1),earn:Math.round(p.price/20),kind:'plot',act:'plot',label:true,style:'plot',col:['#fff1d6','#cfeefc','#e8f7d9','#fde2f0','#fff3b0'][i%5],roof:['#ff5a5f','#1e88e5','#3fa34d','#9b5de5','#ff8a3d'][i%5]}));
 DECOB.forEach(b=>{b.kind=b.act?'serv':'deco';if(['s1','lhouse','statue','news'].includes(b.id))b.label=true});
 const BLD=SHOPS.concat(SERV,DECOB,PLOTS);
@@ -1055,8 +1057,15 @@ const STY={
   box(g,P,0,0,w,d,0,H,b.col,{right:shade(b.col,-.16)});
   qL(g,P,d,w*.42,0,.5,15,OL);qL(g,P,d,w*.42+.04,0,.42,14,'#6e4526');
   glass(g,gl,P,'L',w,d,.35,6,.6,9);glass(g,gl,P,'L',w,d,w-.95,6,.6,9);glass(g,gl,P,'R',w,d,.5,6,.7,9);glass(g,gl,P,'R',w,d,d-1.2,6,.7,9);
-  box(g,P,w*.65,d*.25,.35,.35,H,20,'#a35b3b');
+  box(g,P,w*.42-.06,d,.62,.16,0,2,'#c9c6bf');{const k=P(w*.42+.38,d,8);g.fillStyle='#ffd75a';g.fillRect(k[0],k[1],1,1);const l=P(w*.42+.55,d,13);g.fillStyle='#ffe9a8';g.fillRect(l[0],l[1],2,2);gl.fillStyle='#ffd75a';gl.fillRect(l[0]-1,l[1]-1,4,4)}
+  for(const u of [.35,w-.95]){qL(g,P,d,u-.13,6,.11,9,shade(b.roof,-.15));qL(g,P,d,u+.62,6,.11,9,shade(b.roof,-.15));qL(g,P,d,u-.05,5,.7,1,'#ffffff')}
+  for(const u of [.5,d-1.2])qR(g,P,w,d,u-.05,5,.8,1,'#ffffff');
+  qR(g,P,w,d,d*.45,2,.32,4,'#c9ced6');qR(g,P,w,d,d*.45+.04,3,.24,2,'#8e94a6');
+  line(g,P(0,d,H-1),P(w,d,H-1),shade(b.col,-.25));
+  box(g,P,w*.65,d*.25,.35,.35,H,20,'#a35b3b');box(g,P,w*.65-.04,d*.25-.04,.43,.43,H+20,2,'#7a3f28');
   pyramid(g,P,w,d,H,24,b.roof);
+  {const ap=P(w/2,d/2,H+24);const lerp=(a,t)=>[Math.round(a[0]+(ap[0]-a[0])*t),Math.round(a[1]+(ap[1]-a[1])*t)];const sc=shade(b.roof,-.14);
+   for(const t of [.25,.5,.75]){line(g,lerp(P(0,d,H),t),lerp(P(w,d,H),t),sc);line(g,lerp(P(w,d,H),t),lerp(P(w,0,H),t),shade(b.roof,-.24))}}
   // fence + sign
   if(!b.beach){for(let u=0;u<=w;u+=.25){const p=P(u,d+.45,0);g.fillStyle='#ffffff';g.fillRect(p[0],p[1]-6,1,6)}line(g,P(0,d+.45,4),P(w,d+.45,4),'#ffffff')}
   if(!b.nosign){const s=P(w+.4,d+.3,0);g.fillStyle=OL;g.fillRect(s[0],s[1]-14,1,14);g.fillRect(s[0]-7,s[1]-22,16,10);g.fillStyle='#ffffff';g.fillRect(s[0]-6,s[1]-21,14,8);g.fillStyle='#e53935';g.fillRect(s[0]-6,s[1]-21,14,3)}
@@ -1113,7 +1122,9 @@ const STY={
   const e1=P(2.4,d,3),e2=P(3.8,d,3);g.fillStyle=OL;g.fillRect(e1[0]-1,e1[1]-30,4,30);g.fillRect(e2[0]-1,e2[1]-30,4,30);g.fillStyle='#00a6c8';g.fillRect(e1[0],e1[1]-30,2,30);g.fillRect(e2[0],e2[1]-30,2,30);
   const ax=Math.round(e1[0]-4),ay=Math.round(Math.min(e1[1],e2[1])-44);g.fillStyle=OL;g.fillRect(ax-1,ay-1,(e2[0]-e1[0])+10,16);g.fillStyle='#00a6c8';g.fillRect(ax,ay,(e2[0]-e1[0])+8,14);pxText(g,'SPLASH',ax+4,ay+3,'#ffffff',2);pxText(gl,'SPLASH',ax+4,ay+3,'#c8f4ff',2);
  },
- plot(g,gl,P,b){const {w,d}=b;const yard=()=>{const m=P(.3,d-.05,0);g.fillStyle=OL;g.fillRect(m[0],m[1]-9,1,9);g.fillRect(m[0]-3,m[1]-14,8,6);g.fillStyle=['#e53935','#1e88e5','#3fa34d','#ffcf3f'][b.n%4];g.fillRect(m[0]-2,m[1]-13,6,4);if(b.n%3!==1){poly(g,[P(w-.62,d-1.6,0),P(w,d-1.6,0),P(w,d,0),P(w-.62,d,0)],'#b8bec8');isoCar(g,P,w-.31,d-.95,'y',['#ffffff','#e53935','#1e88e5','#9b5de5','#ffcf3f'][b.n%5])}};const L=b.hood==='Lighthouse Bay'?5:0;if(L){b.beach=1;b.col=['#fff6e0','#d8f3ff','#e3fbe9','#ffe6ef','#fff3c4'][b.n%5];box(g,P,-.1,-.1,w+.1,d+.1,0,L,'#b88a5a',{top:'#d9ab74',right:'#9c7448'});for(let u=.2;u<w;u+=.5)line(g,P(u,-.1,L),P(u,d,L),'#c8985f');const P0=P;P=(x,y,z)=>P0(x,y,z+L)}
+ plot(g,gl,P,b){const {w,d}=b;const yard=()=>{for(let u=.2;u<w-.8;u+=.18){const q=P(u,d-.25,0);g.fillStyle='#4f8f3a';g.fillRect(q[0]-1,q[1]-2,3,2);g.fillStyle=['#ff7aa2','#ffd84d','#ffffff','#b9a4ff'][Math.floor(u*11+b.n)%4];g.fillRect(q[0],q[1]-3,1,1)}
+  {const q=P(-.12,d-.35,0);pe(g,q[0],q[1]-4,6,5,'#3f8a35');pe(g,q[0]-1,q[1]-6,4,3,'#57a845')}
+  const m=P(.3,d-.05,0);g.fillStyle=OL;g.fillRect(m[0],m[1]-9,1,9);g.fillRect(m[0]-3,m[1]-14,8,6);g.fillStyle=['#e53935','#1e88e5','#3fa34d','#ffcf3f'][b.n%4];g.fillRect(m[0]-2,m[1]-13,6,4);if(b.n%3!==1){poly(g,[P(w-.62,d-1.6,0),P(w,d-1.6,0),P(w,d,0),P(w-.62,d,0)],'#b8bec8');isoCar(g,P,w-.31,d-.95,'y',['#ffffff','#e53935','#1e88e5','#9b5de5','#ffcf3f'][b.n%5])}};const L=b.hood==='Lighthouse Bay'?5:0;if(L){b.beach=1;b.col=['#fff6e0','#d8f3ff','#e3fbe9','#ffe6ef','#fff3c4'][b.n%5];box(g,P,-.1,-.1,w+.1,d+.1,0,L,'#b88a5a',{top:'#d9ab74',right:'#9c7448'});for(let u=.2;u<w;u+=.5)line(g,P(u,-.1,L),P(u,d,L),'#c8985f');const P0=P;P=(x,y,z)=>P0(x,y,z+L)}
   if(plotMine(b)||plotSold(b)){const own=plotMine(b);b.nosign=1;STY.house(g,gl,P,Object.assign({},b,{w:w-.6,d:d-.6,H:22}));yard();if(own)drawDecor(g,gl,P,b);if(own){const m=P(w/2,d/2,52);g.fillStyle=OL;g.fillRect(m[0],m[1]-14,1,14);g.fillStyle='#ffc23d';g.fillRect(m[0]+1,m[1]-14,10,6)}return}
   {const hh=[22,22,30][b.n%3];if(!b.beach)box(g,P,-.1,-.1,w+.1,d+.1,0,1,'#6db84f',{top:'#86d065',ol:false});STY.house(g,gl,P,Object.assign({},b,{w:w-.6,d:d-.6,H:hh,nosign:1}));yard();
    const s=P(w-.25,d-.1,0);g.fillStyle=OL;g.fillRect(s[0],s[1]-16,1,16);g.fillRect(s[0]-14,s[1]-27,30,13);g.fillStyle='#ffffff';g.fillRect(s[0]-13,s[1]-26,28,11);g.fillStyle='#e53935';g.fillRect(s[0]-13,s[1]-26,28,3);pxText(g,'SALE',s[0]-7,s[1]-22,'#e53935',1);return}
@@ -1176,7 +1187,7 @@ BLD.forEach(b=>{if(b.hide)return;for(let y=b.y;y<b.y+b.d;y++)for(let x=b.x;x<b.x
 // lawns: house streets downtown and the town hall gardens are grass, not concrete
 for(const [x0,x1,y0,y1,skip] of [[0,6,3,10,-1],[58,70,3,10,-1],[74,79,3,10,-1],[64,70,24,28,-1],[74,79,24,28,-1],[42,54,8,10,48],[26,29,7,10,-1],[10,12,7,7,-1],[13,18,3,7,-1]])for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(tile[gi(x,y)]===T_PAVE&&x!==skip&&x!==skip+1)tile[gi(x,y)]=T_GRASS;
 // footpaths between the house rows
-for(const [x0,x1,y] of [[0,6,18],[26,38,18],[58,70,18],[0,6,7],[58,70,7],[74,79,7]])for(let x=x0;x<=x1;x++)if(tile[gi(x,y)]!==T_ROAD)tile[gi(x,y)]=T_WALK;
+for(const [x0,x1,y] of [[0,6,18],[26,38,18],[42,54,18],[0,6,7],[58,70,7],[74,79,7]])for(let x=x0;x<=x1;x++)if(tile[gi(x,y)]!==T_ROAD)tile[gi(x,y)]=T_WALK;
 const OX=H*16+60,OY=300;
 const isoX=(x,y)=>(x-y)*16+OX,isoY=(x,y)=>(x+y)*8+OY;
 const PW=(x,y,z)=>[isoX(x,y),isoY(x,y)-z];
@@ -1193,7 +1204,7 @@ if(isXmas()){addProp(17,20,'xtree')}
 for(let y=13;y<=22;y++)for(let x=0;x<W;x++){if(tile[gi(x,y)]===T_GRASS&&!solid[gi(x,y)]&&sr()<.35)addProp(x,y,'tree',{v:Math.floor(sr()*3)})}
 for(let y=0;y<=29;y++)for(let x=0;x<W;x++){if(tile[gi(x,y)]===T_WALK&&x>0&&y>0&&x<W-1&&(x*3+y*5)%11===0)addProp(x,y,'lamp',{solid:false})}
 // ---- neighbourhood streets ----
-for(const [x0,x1,y] of [[0,6,18],[26,38,18],[58,70,18],[0,6,7],[58,70,7],[74,79,7]])for(let x=x0;x<=x1;x++){if(solid[gi(x,y)])continue;if(x%4===1)addProp(x,y,'tree',{v:x%3});else if(x%4===3)addProp(x,y,'bench')}
+for(const [x0,x1,y] of [[0,6,18],[26,38,18],[42,54,18],[0,6,7],[58,70,7],[74,79,7]])for(let x=x0;x<=x1;x++){if(solid[gi(x,y)])continue;if(x%4===1)addProp(x,y,'tree',{v:x%3});else if(x%4===3)addProp(x,y,'bench')}
 // ---- east side ----
 for(const [x,y] of [[65,25],[67,26],[69,25],[66,27],[68,27]])addProp(x,y,'picnic',{col:['#e53935','#1e88e5','#3fa34d'][x%3]});
 for(const [x,y] of [[64,24],[70,24],[70,28],[75,25],[79,27],[74,28]])addProp(x,y,'tree',{v:x%3});
@@ -1233,7 +1244,7 @@ function nearTile(x,y,ok){for(let r=0;r<8;r++)for(let a=-r;a<=r;a++)for(let b=-r
  for(const r of [12,23])for(const c of COLS){for(const [dx,dy] of [[-1,-1],[1,1]]){const X=c+dx,Y=r+dy;if(inb(X,Y)&&tile[gi(X,Y)]===T_WALK&&!solid[gi(X,Y)]&&!PROPS.some(p=>p.x===X&&p.y===Y))addProp(X,Y,'tlight',{solid:false,v:(c+r)%2})}}
  for(let y=1;y<=29;y++)for(let x=1;x<W-1;x++){if(tile[gi(x,y)]!==T_WALK||solid[gi(x,y)]||PROPS.some(p=>p.x===x&&p.y===y))continue;const h=(x*7+y*13)%37;if(h===0)addProp(x,y,'hydrant',{solid:false});else if(h===5)addProp(x,y,'bin',{solid:false});else if(h===11)addProp(x,y,'bench',{solid:false})}
  
- [[22,10,3],[39,26,2],[50,20,4],[23,28,0]].forEach(([x,y,v])=>{if(inb(x,y)&&!solid[gi(x,y)]&&tile[gi(x,y)]!==T_ROAD)addProp(x,y,'billboard',{v})});
+ [[22,10,3],[39,26,2],[58,21,4],[23,28,0]].forEach(([x,y,v])=>{if(inb(x,y)&&!solid[gi(x,y)]&&tile[gi(x,y)]!==T_ROAD)addProp(x,y,'billboard',{v})});
 }
 const BB=[['SURF CITY','ONLINE','#1e88e5'],['STAY AT','THE HOTEL','#d9822b'],['FRESH','FISH TODAY','#e53935'],['STOCKS','ARE UP','#14833b'],['SPLASH','PARK','#00a6c8']];
 const PSPR={};
@@ -1327,6 +1338,25 @@ function buildGround(){
   if(t===T_SAND&&y>=SEA-2&&sr()<.12){const p=tp(x,y,.3+sr()*.4,.3+sr()*.4);g.fillStyle='#3e7a3a';g.fillRect(p[0],p[1],4,1);g.fillRect(p[0]+1,p[1]-1,2,1)}
   if(t===T_ROAD&&sr()<.04){const p=tp(x,y,.5,.75);pe(g,p[0],p[1],3,1,'#3a3f4f')}
   if(t===T_SAND){sp(4,'#e2c27c');sp(2,'#fff3cc');if(sr()<.06){const p=tp(x,y,.5,.5);g.fillStyle='#ffb3c7';g.fillRect(p[0],p[1],3,2)}}
+  // extra ground detail
+  if(t===T_GRASS){sp(5,'#68b84c',1,2);sp(2,'#8fd86a',1,1);if(sr()<.18){const p=tp(x,y,.2+sr()*.6,.2+sr()*.6);pe(g,p[0],p[1],4,2,'#6bbd4f')}
+   if(sr()<.22){const p=tp(x,y,.2+sr()*.6,.2+sr()*.6);const fc=['#ffffff','#ffd84d','#ff7aa2','#b9a4ff','#ff9f43'][Math.floor(sr()*5)];g.fillStyle='#3e8a35';g.fillRect(p[0],p[1],1,2);g.fillStyle=fc;g.fillRect(p[0]-1,p[1]-1,3,1)}
+   if(sr()<.03){const p=tp(x,y,.5,.5);g.fillStyle='#9aa0a8';g.fillRect(p[0],p[1],3,2);g.fillStyle='#c3c8d0';g.fillRect(p[0],p[1],2,1)}
+   if(sr()<.02){const p=tp(x,y,.4,.6);g.fillStyle='#f2efe6';g.fillRect(p[0],p[1],1,2);g.fillStyle='#e53935';g.fillRect(p[0]-1,p[1]-1,3,1)}}
+  if(t===T_WALK){if(sr()<.12){const a=tp(x,y,.2+sr()*.3,.2+sr()*.3);line(g,a,[a[0]+3,a[1]+1],shade(col,-.14));line(g,[a[0]+3,a[1]+1],[a[0]+5,a[1]],shade(col,-.14))}
+   if(sr()<.1){const p=tp(x,y,sr(),sr());g.fillStyle='#5aa842';g.fillRect(p[0],p[1],2,1)}
+   if(sr()<.08){const p=tp(x,y,.3+sr()*.4,.3+sr()*.4);g.fillStyle=shade(col,-.2);g.fillRect(p[0],p[1],1,1)}
+   const nb2=(a,b)=>inb(x+a,y+b)&&tile[gi(x+a,y+b)]===T_ROAD;if((nb2(0,1)||nb2(1,0))&&(x*13+y*7)%9===0){const p=tp(x,y,.75,.75);g.fillStyle='#3b3f4c';g.fillRect(p[0]-3,p[1]-1,6,3);g.fillStyle='#6b7080';for(let k=-2;k<3;k+=2)g.fillRect(p[0]+k,p[1]-1,1,3)}}
+  if(t===T_PAVE){if((x*5+y*3)%7===0){const c=tp(x,y,.5,.5);g.fillStyle=shade(col,-.08);g.beginPath();g.moveTo(c[0],c[1]-3);g.lineTo(c[0]+6,c[1]);g.lineTo(c[0],c[1]+3);g.lineTo(c[0]-6,c[1]);g.fill()}
+   if(sr()<.06){const p=tp(x,y,sr(),sr());g.fillStyle=shade(col,-.18);g.fillRect(p[0],p[1],1,1)}}
+  if(t===T_ROAD){if(sr()<.05){const p=tp(x,y,.3+sr()*.4,.3+sr()*.4);pe(g,p[0],p[1],4,1,'#3c4150')}
+   if(sr()<.05){const a=tp(x,y,.2,.3+sr()*.4);line(g,a,[a[0]+8,a[1]+4],'#555b6e')}
+   if(sr()<.03){const p=tp(x,y,.5,.5);g.fillStyle='#565c70';g.fillRect(p[0]-4,p[1]-2,8,4)}}
+  if(t===T_SAND&&y<SEA-1){if(sr()<.08){const a=tp(x,y,.2,.5);for(let k=0;k<4;k++){g.fillStyle='#e0bd76';g.fillRect(a[0]+k*4,a[1]+k*2+(k%2?1:-1),2,1)}}
+   if(sr()<.05){const p=tp(x,y,.5,.5);g.fillStyle='#fff6e0';g.fillRect(p[0],p[1],2,2);g.fillStyle='#f2a65a';g.fillRect(p[0]+1,p[1],1,1)}
+   if(sr()<.03){const p=tp(x,y,.5,.5);g.fillStyle='#d9b26a';g.fillRect(p[0]-3,p[1]-2,6,3);g.fillStyle='#c79d55';g.fillRect(p[0]-1,p[1]-4,2,2)}}
+  if(t===T_SAND&&y>=SEA-1&&sr()<.25){const a=tp(x,y,0,.8);line(g,a,tp(x,y,1,.8),'rgba(255,255,255,.55)')}
+  if(t===T_BOARD&&sr()<.3){const p=tp(x,y,.25+.5*Math.round(sr()),.5);g.fillStyle='#5e3b1f';g.fillRect(p[0],p[1],1,1)}
   if(t===T_ROCK){sp(5,'#6d7386',2,1);sp(3,'#c3c8d4');if(y>=SEA-1&&sr()<.5){const p=tp(x,y,.3+sr()*.4,.3+sr()*.4);pe(g,p[0],p[1],5,2,'#4cc5e6');pe(g,p[0],p[1],3,1,'#8fe3f5');if(sr()<.5){g.fillStyle='#ff8a3d';g.fillRect(p[0]-1,p[1]-1,3,1);g.fillRect(p[0],p[1]-2,1,3)}}}
   if(t===T_PIER){for(let v=.25;v<1;v+=.25)line(g,tp(x,y,0,v),tp(x,y,1,v),'#8f5f36');if(x===30&&y%2===0){const p=tp(x,y,0,.5);g.fillStyle='#4a2e18';g.fillRect(p[0]-1,p[1],3,8)}if(x===32&&y%2===0){const p=tp(x,y,1,.5);g.fillStyle='#4a2e18';g.fillRect(p[0]-1,p[1],3,8)}}
  }
@@ -1448,6 +1478,10 @@ const CRABS=Array.from({length:5},()=>({x:rnd(2,50),y:rnd(SEA-1.5,SEA-.4),ph:rnd
 const CLOUDS=Array.from({length:5},()=>({x:rnd(0,GW),y:rnd(0,GH),s:rnd(.7,1.4)}));
 
 // statics for depth sorting
+// tidy pass: keep roads clear and never block a building's front door
+{const block=new Set();for(const b of BLD){if(b.hide||b.kind==='plot'&&false)continue;const dx=b.x+Math.floor(b.w*.45);for(let k=0;k<2;k++)for(const xx of [dx,dx+1])block.add(xx+','+(b.y+b.d+k))}
+ for(let i=PROPS.length-1;i>=0;i--){const q=PROPS[i];const onRoad=tile[gi(q.x,q.y)]===T_ROAD;const atDoor=block.has(q.x+','+q.y)&&!['lamp','tlight','umb','deck','sunbather','towel'].includes(q.kind);
+  if(onRoad&&!['tlight','bus','lamp'].includes(q.kind)||atDoor){if(q.solid!==false)solid[gi(q.x,q.y)]=0;PROPS.splice(i,1)}}}
 const STATICS=[];
 BLD.forEach(b=>{if(!b.hide)STATICS.push({x:b.x,y:b.y,w:b.w,d:b.d,b})});
 PROPS.forEach(p=>STATICS.push({x:p.x,y:p.y,w:1,d:1,p}));
@@ -1625,7 +1659,7 @@ function hitBuilding(wx,wy){
   if(X<0||Y<0||X>=b.sw||Y>=b.spr.c.height)continue;if(b.alpha[(Y*b.sw+X)*4+3]>40)return b}
  return null}
 const ptrs=new Map();let drag=null,pinch=null;
-cv.addEventListener('pointerdown',e=>{if(!started)return;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+cv.addEventListener('pointerdown',e=>{if(!started)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoomMul};drag=null}
  else drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,moved:false}});
 cv.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -1739,7 +1773,7 @@ function renderSheet(){
  }
  else if(v.sheet==='me'){
   const owned=SHOPS.filter(s=>mine(s));let st=0;for(const k in S.stocks)st+=S.stocks[k]*S.mk[k].p;
-  h+=head(esc(S.name||'YOU').toUpperCase(),cash())+`<div class="stats"><div><span>NET WORTH</span><b>${fmt(netWorth())}</b></div><div><span>LEVEL</span><b>${level()}</b></div><div><span>HOME</span><b>${HOMES[S.home].name.toUpperCase()}</b></div></div>`+(S.cloud?`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></svg><span><b>TOWN SAVED ONLINE</b><small>Logged in as ${esc(S.cloud.n||S.name)}. On a new phone, tap "Log in" on the start screen and use this name and your password.</small></span><i class="chip">ON</i></div>`:`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></svg><span><b>SAVE MY TOWN ONLINE</b><small>Make a password so you never lose your town, even on a new phone. No email needed.</small></span></div><div class="acts"><input id="cpin" type="password" maxlength="40" placeholder="PASSWORD" autocomplete="new-password" style="width:150px;text-align:center;font:600 16px Inter,sans-serif;border-radius:12px;border:2px solid var(--line);background:var(--card);color:#fff;padding:10px"><button class="btn sun" id="cloudon">CREATE LOGIN</button></div>`)+`
+  h+=head(esc(S.name||'YOU').toUpperCase(),cash())+`<div class="stats"><div><span>NET WORTH</span><b>${fmt(netWorth())}</b></div><div><span>LEVEL</span><b>${level()}</b></div><div><span>HOME</span><b>${HOMES[S.home].name.toUpperCase()}</b></div></div>`+(S.cloud?`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></svg><span><b>TOWN SAVED ONLINE</b><small>Logged in as ${esc(S.cloud.n||S.name)}. On a new phone, tap "Log in" on the start screen and use this name and your password.</small></span><i class="chip">ON</i></div>`+(S.cloud.email?`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg><span><b>EMAIL LINKED</b><small>${esc(S.cloud.email.replace(/^(.).*(@.*)$/,'$1•••$2'))} · used only if you forget your password</small></span><i class="chip">ON</i></div>`:`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg><span><b>ADD AN EMAIL (RECOMMENDED)</b><small>Only used to get back in if you forget your password. Under 13? Ask a parent first.</small></span></div><div class="acts"><input id="lem" type="email" placeholder="YOUR EMAIL" autocomplete="email" style="width:200px;text-align:center;font:600 15px Inter,sans-serif;border-radius:12px;border:2px solid var(--line);background:var(--card);color:#fff;padding:10px"><button class="btn sun" id="linkemail">SEND LINK</button></div>`)+`<div class="acts"><button class="btn ghost" data-open="setpw">CHANGE PASSWORD</button></div>`:`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></svg><span><b>SAVE MY TOWN ONLINE</b><small>Make a password so you never lose your town, even on a new phone. No email needed.</small></span></div><div class="acts"><input id="cpin" type="password" maxlength="40" placeholder="PASSWORD" autocomplete="new-password" style="width:150px;text-align:center;font:600 16px Inter,sans-serif;border-radius:12px;border:2px solid var(--line);background:var(--card);color:#fff;padding:10px"><button class="btn sun" id="cloudon">CREATE LOGIN</button></div>`)+`
   <div class="list"><div class="rk"><span><b>SHOPS</b><small>${owned.length?owned.map(s=>mine(s)+'× '+esc(s.name)).join(', '):'None yet'}</small></span></div>
   <div class="rk"><span><b>SHARES</b><small>${st?fmt(st)+' worth':'None yet'}</small></span></div>
   <div class="rk"><span><b>RIDES</b><small>${S.cars.length?S.cars.map(id=>CARS.find(c=>c.id===id).name).join(', '):'None yet'}</small></span></div>
@@ -1768,6 +1802,8 @@ function renderSheet(){
   if(!vis){if(!hasHome())h+=`<p class="sub">You need a home first: buy a beach house or a house on a land plot.</p>`;
    h+=`<div class="bh2">WALL COLOUR · $100</div><div class="sw">${WALLS.map((c,i)=>`<button data-wall="${i}" style="background:${c}" class="${(S.wall||0)===i?'on':''}" aria-label="Wall colour ${i+1}"></button>`).join('')}</div><div class="acts"><button class="btn sun" data-open="furniture">SHOP FOR FURNITURE</button></div>`}}
  else if(v.sheet==='furniture'){h+=head('FURNITURE STORE',cash())+`<p class="sub">Everything goes straight into your home. Each piece adds 1% to your job pay.</p><div class="ups">${FURN.map(f=>{const has=(S.furn||[]).includes(f.id);return `<button class="up ${has?'on':'next'}" data-furn="${f.id}" ${has||S.money<f.price||!hasHome()?'disabled':''}><canvas class="fth2" data-fu="${f.id}" width="100" height="75"></canvas><b>${f.name.toUpperCase()}</b><small>${has?'In your home':fmt(f.price)}</small></button>`}).join('')}</div><div class="acts"><button class="btn ghost" data-open="home">SEE MY HOME</button></div>${hasHome()?'':'<p class="sub">You need a home first.</p>'}`}
+ else if(v.sheet==='setpw'){h+=head(S.needPw?'PICK A NEW PASSWORD':'CHANGE PASSWORD')+`<p class="sub">${S.needPw?'You got back in with your email. Pick a new password so you can log in normally next time.':'Pick a new password for '+esc(S.name)+'.'}</p><div class="acts"><input id="npw2" type="password" placeholder="NEW PASSWORD" autocomplete="new-password" style="width:200px;text-align:center;font:600 15px Inter,sans-serif;border-radius:12px;border:2px solid var(--line);background:var(--card);color:#fff;padding:10px"><button class="btn sun" id="savepw">SAVE</button></div>`}
+ else if(v.sheet==='rename'){h+=head('CHANGE NAME')+`<div class="box row2" style="border-color:#ff6b6b"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 17v1"/></svg><span><b>WARNING: ONE TIME ONLY</b><small>You can only change your name once. After this, your name is locked forever.</small></span></div><p class="sub">Your name now: <b>${esc(S.name)}</b></p><div class="acts"><input id="rnm" maxlength="20" placeholder="NEW NAME" autocomplete="off" style="width:180px;text-align:center;font:600 16px Inter,sans-serif;border-radius:12px;border:2px solid var(--line);background:var(--card);color:#fff;padding:10px"><button class="btn sun" id="dorename">CHANGE ONCE</button></div><div class="acts"><button class="btn ghost" data-open="me">CANCEL</button></div>`}
  else if(v.sheet==='mayor'){const m=MAYOR.name;h+=`<div class="hero">${th('data-b="hall"',320,220,'th big')}</div>`+head('TOWN HALL')+(m?`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span><b>MAYOR ${esc(m).toUpperCase()}</b><small>Voted in by the town${MAYOR.since?' · '+esc(MAYOR.since):''}</small></span><i class="chip">MAYOR</i></div>`+(MAYOR.pick?`<p class="sub"><b>The Mayor chose what comes next:</b> ${esc(MAYOR.pick)}</p>`:''):`<p class="sub">Surf City needs its first Mayor. The town votes in a poll on Instagram. Whoever wins gets the gold Mayor badge and picks the next big thing we add to the island.</p>`)+(ELECTION.open?`<div class="box row2"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg><span><b>ELECTION IS ON</b><small>${esc(ELECTION.where)}</small></span><i class="chip">VOTE</i></div><div class="acts"><button class="btn sun" id="runmayor">RUN FOR MAYOR · SHARE TO MY STORY</button></div>`:'')}
  else if(v.sheet==='quests'){const qs=todaysQuests();
   h+=head('QUESTS')+`<p class="sub">Three new jobs from the townspeople every day.</p><div class="list">${qs.map(q=>{const p=qProg(q),ok=p>=q.n,got=S.q.done[q.id];return `<div class="rk ${got?'':ok?'me':''}"><i>${got?'✓':ok?'!':'·'}</i><span><b>${esc(q.txt)}</b><small>${esc(q.who)} · ${Math.floor(p)}/${q.n}</small></span>${got?'<em>DONE</em>':ok?`<button class="btn green sm" data-qclaim="${q.id}">+${fmt(q.r)}</button>`:`<em>${fmt(q.r)}</em>`}</div>`}).join('')}</div>`}
@@ -1872,7 +1908,11 @@ $('#body').addEventListener('click',e=>{
  if(id==='present'){const m=openPresent();view.msg=m;renderSheet();return}
  if(id==='colall'){collectAll();return}
  if(id==='mute'){const k=view.peer.key;S.muted=S.muted.includes(k)?S.muted.filter(x=>x!==k):S.muted.concat(k)}
- if(id==='rename'){closeSheet();showStart(true);return}
+ if(id==='linkemail'){const em=($('#lem').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(em)){toast('Type a real email address');return}(async()=>{try{await sendEmailLink(em,'link');toast('Check your email and tap the link to finish. It can take a minute.')}catch(e){toast('Could not send the email. Try again later.')}})();return}
+ if(id==='savepw'){const pw=$('#npw2').value||'';if(pw.length<6){toast('Use at least 6 letters or numbers');return}(async()=>{try{const r=await rpc('acct_setpw',{n:S.cloud.n,tok:S.cloud.tok,p:pw});if(r==='ok'){delete S.needPw;save();toast('New password saved. Use it next time you log in.');closeSheet()}else toast('Could not change your password.')}catch(e){toast('Could not reach the server. Try again soon.')}})();return}
+ if(id==='rename'){if(!S.cloud){closeSheet();showStart(true);return}if(S.renamedOnce){toast('You have already used your one name change. Your name is locked.');return}openSheet('rename');return}
+ if(id==='dorename'){const nn=($('#rnm').value||'').trim().replace(/\s+/g,' ').slice(0,20);if(!nn){toast('Type your new name');return}if(isBad(nn)){toast('Pick a friendlier name');return}
+  (async()=>{try{const r=await rpc('acct_rename',{n:S.cloud.n,tok:S.cloud.tok,nn});if(r==='ok'){S.name=nn;S.cloud.n=nn;S.renamedOnce=1;save();cloudPut();toast('Your name is now '+nn+'. It\'s locked from now on.');openSheet('me')}else if(r==='taken')toast('That name is taken. Try another.');else if(r==='used'){S.renamedOnce=1;save();toast('You have already used your one name change.')}else toast('Could not change your name. Try again.')}catch(e){toast('Could not reach the server. Try again soon.')}})();return}
  if(id==='reset'){return openSheet('confirm')}
  if(id==='yes'){const nm=S.name;S=fresh();S.name=nm;save();closeSheet();toast('Fresh start!');return}
  save();refresh();
@@ -2058,6 +2098,17 @@ let SB=null;
 // ================= cloud saves (name + 4 digit PIN) =================
 async function rpc(fn,args){if(!SB)throw new Error('offline');const {data,error}=await SB.rpc(fn,args);if(error)throw error;return data}
 let cloudBusy=false;
+// ---- email: optional, only used to get back in if you forget your password ----
+const EMAIL_INTENT='surfcity.emailIntent';
+async function sendEmailLink(email,intent){if(!SB)throw new Error('offline');try{localStorage.setItem(EMAIL_INTENT,intent)}catch(e){}
+ const {error}=await SB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});if(error)throw error}
+async function emailReturn(){let intent=null;try{intent=localStorage.getItem(EMAIL_INTENT)}catch(e){}if(!intent||!SB)return;
+ const {data}=await SB.auth.getSession();if(!data||!data.session)return;try{localStorage.removeItem(EMAIL_INTENT)}catch(e){}
+ try{if(intent==='link'&&S.cloud){const r=await rpc('acct_link_email',{n:S.cloud.n,tok:S.cloud.tok});if(r==='ok'){S.cloud.email=data.session.user.email;save();toast('Email linked! You can now reset your password if you forget it.')}else if(r==='used')toast('That email is already linked to another town.');else toast('Could not link your email. Try again.')}
+  else if(intent==='recover'){const r=await rpc('acct_recover',{});if(!r||r.err){toast('No town is linked to that email.')}else{const d=r.d||{};d.cloud={n:r.n,tok:r.tok,pid:(d.cloud&&d.cloud.pid)||MYID,email:data.session.user.email};d.needPw=1;try{localStorage.setItem('surfcity.id',d.cloud.pid);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}window.__nosave=true;toast('Found your town! Loading...');await SB.auth.signOut().catch(()=>{});setTimeout(()=>location.reload(),700);return}}}
+ catch(e){toast('Could not reach the server. Try again soon.')}
+ SB.auth.signOut().catch(()=>{});
+ history.replaceState(null,'',location.pathname)}
 async function cloudPut(){if(!SB||!S||!S.cloud||cloudBusy)return;cloudBusy=true;try{save();if(!S.cloud.tok){cloudBusy=false;return}const {data,error}=await SB.rpc('acct_save',{n:S.cloud.n,tok:S.cloud.tok,d:S});if(!error&&data==='ok'){S.cloud.at=Date.now();save()}}catch(e){}cloudBusy=false}
 setInterval(cloudPut,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPut()});
 function champName(){if(TOP&&TOP[0])return String(TOP[0].name).slice(0,16);const L=richList();return (L[0]&&L[0].n)||'You'}
@@ -2108,7 +2159,7 @@ function ingest(entries){const list=[];
 (async()=>{try{
  if(!SUPABASE_URL||!SUPABASE_KEY)return;
  await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
- const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);SB=sb;loadStock();setTimeout(loadRentals,2000);setTimeout(()=>{lastScore=0;pushScore();loadTop()},3000);setInterval(loadStock,30000);
+ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);SB=sb;setTimeout(emailReturn,600);loadStock();setTimeout(loadRentals,2000);setTimeout(()=>{lastScore=0;pushScore();loadTop()},3000);setInterval(loadStock,30000);
  const remote={};
  const ch=sb.channel('surf-city-town',{config:{broadcast:{self:false}}});
  ch.on('broadcast',{event:'s'},({payload})=>{if(!payload||typeof payload.id!=='string'||payload.id.length>20||payload.id===MYID)return;remote[payload.id]={st:payload,t:now()}});
@@ -2119,21 +2170,30 @@ setInterval(()=>{for(const p of peers){p.x+=(p.gx-p.x)*.35;p.y+=(p.gy-p.y)*.35}}
 
 // ================= start =================
 let started=false;
-function showStart(rename){$('#start').classList.add('on');$('#nm').value=S.name||'';if(S.name&&!rename){$('#play').textContent='PLAY AS '+S.name.toUpperCase();$('#startnote').textContent='Welcome back! Type a new name to change it.'}else $('#play').textContent='PLAY'}
-$('#startf').addEventListener('submit',e=>{e.preventDefault();let n=$('#nm').value.trim().replace(/\s+/g,' ').slice(0,16);
+function showStart(rename){$('#start').classList.add('on');if($('#npw'))$('#npw').style.display=S.cloud?'none':'block';$('#nm').readOnly=!!S.cloud;$('#loadbtn').style.display=S.cloud?'none':'';if(!S.cloud)$('#startnote').textContent='Your password keeps your name and town yours. ⚠️ On another phone or app, type this exact name and password, or your town won\u2019t load.';$('#nm').value=S.name||'';if(S.name&&S.cloud){$('#play').textContent='PLAY AS '+S.name.toUpperCase();$('#startnote').textContent='Welcome back! Your name is locked to you.'}else if(S.name&&!rename){$('#play').textContent='PLAY AS '+S.name.toUpperCase()}else $('#play').textContent='PLAY'}
+$('#startf').addEventListener('submit',e=>{e.preventDefault();if(window.__login){$('#pinl').value=$('#npw').value;$('#loadgo').click();return}let n=$('#nm').value.trim().replace(/\s+/g,' ').slice(0,20);
  if(!n&&S.name)n=S.name;if(!n){toast('Type a name first');return}if(isBad(n)){toast('Pick a friendlier name');return}
+ if(S.cloud&&S.name)n=S.name;
+ else if(SB){const pw=($('#npw')&&$('#npw').value)||'';if(pw.length<6){toast('Pick a password (6 or more letters or numbers) so your name stays yours');$('#npw')&&$('#npw').focus();return}
+  if(window.__claiming)return;window.__claiming=1;$('#play').textContent='CHECKING...';
+  rpc('acct_create',{n,p:pw,d:Object.assign({},S,{name:n})}).then(r=>{window.__claiming=0;$('#play').textContent='PLAY';
+   if(r==='taken'){toast('"'+n+'" is already taken. If it\'s yours, tap "Log in" below. Otherwise pick another name.');return}
+   if(r&&r.length>=20){S.cloud={n,tok:r,pid:MYID};S.name=n;save();toast('The name '+n+' is now yours.');$('#startf').requestSubmit()}else toast('Could not make your login. Try again.')})
+  .catch(()=>{window.__claiming=0;$('#play').textContent='PLAY';toast('Could not reach the server. Try again soon.')});return}
  startMusic();
- const first=!S.name;S.name=n;
+ const first=!S.done1&&!S.started;S.started=1;S.name=n;
  if(first&&INCOMING&&!S.invitedBy){S.invitedBy=INCOMING;S.joinedAt=now();S.money+=INVITE_BONUS;setTimeout(()=>{toast('A friend invited you · +'+fmt(INVITE_BONUS));coinBurst()},900)}
  save();$('#start').classList.remove('on');started=true;sfx(660,.1);
  logLine('','Welcome to Surf City, '+n+'! Be kind in chat.','sys');
- townTick();hud();renderFeed(false);if(daily().can)setTimeout(()=>openSheet('daily'),first?2600:500)});
-$('#loadbtn').addEventListener('click',()=>{$('#loadf').classList.toggle('on');$('#pinl').focus()});
+ townTick();hud();renderFeed(false);if(S.needPw&&S.cloud){setTimeout(()=>openSheet('setpw'),900)}else if(daily().can)setTimeout(()=>openSheet('daily'),first?2600:500)});
+$('#forgot').addEventListener('click',()=>{$('#fpf').classList.toggle('on');$('#fem').focus()});
+$('#fgo').addEventListener('click',async()=>{const em=($('#fem').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(em)){toast('Type the email you linked');return}try{await sendEmailLink(em,'recover');toast('Check your email and tap the link to get back into your town.')}catch(e){toast('Could not send the email. Try again later.')}});
+$('#loadbtn').addEventListener('click',()=>{window.__login=!window.__login;$('#forgot').style.display=window.__login?'':'none';$('#play').textContent=window.__login?'LOG IN':'PLAY';$('#loadbtn').textContent=window.__login?'New here? Make a new town':'Played before? Log in';$('#startnote').textContent=window.__login?'Type the name and password you used before.':'Your password keeps your name and town yours. ⚠️ On another phone or app, type this exact name and password, or your town won\u2019t load.';$('#npw').placeholder=window.__login?'YOUR PASSWORD':'MAKE A PASSWORD';$('#npw').focus()});
 $('#loadgo').addEventListener('click',async()=>{const n=$('#nm').value.trim(),pw=$('#pinl').value;if(!n){toast('Type the name you played with');return}if(!pw){toast('Type your password');return}
  try{const r=await rpc('acct_load',{n,p:pw});if(!r||r.err){toast(r&&r.err==='locked'?'Too many tries. Wait 15 minutes and try again.':'Wrong name or password');return}
   const d=r.d||{};d.cloud={n:r.n||n,tok:r.tok,pid:(d.cloud&&d.cloud.pid)||MYID};
   try{localStorage.setItem('surfcity.id',d.cloud.pid);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}window.__nosave=true;toast('Welcome back! Loading your town...');setTimeout(()=>location.reload(),600)}catch(e){toast('Could not reach the server. Try again soon.')}});
-$('#nm').addEventListener('input',()=>{if(S.name){const v=$('#nm').value.trim();$('#play').textContent=v&&v!==S.name?'PLAY':'PLAY AS '+S.name.toUpperCase()}});
+$('#nm').addEventListener('input',()=>{if(S.name&&!S.cloud){const v=$('#nm').value.trim();$('#play').textContent=v&&v!==S.name?'PLAY':'PLAY AS '+S.name.toUpperCase()}});
 document.addEventListener('visibilitychange',save);
 
 BLD.forEach(makeSprite);PLOTS.forEach(p=>p._built=plotMine(p));
